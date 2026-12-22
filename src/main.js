@@ -1,5 +1,24 @@
-// Тут пиши JavaScript свого домашнього завдання.
-// Додаткові модулі створюй поруч у src/ і імпортуй їх сюди:
-//   import { something } from './something.js';
+import { PREP_TIME } from './js/menu.js';
 
-console.log('Шаблон готовий. Можна писати код 🚀');
+function makeOrder(delay, shouldResolve) {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      if (shouldResolve) {
+        resolve(delay);
+      } else {
+        reject(delay);
+      }
+    }, delay);
+  });
+}
+
+form.addEventListener('submit', event => {
+  event.preventDefault();
+
+  const formData = new FormData(form);
+  const drink = formData.get('drink');
+  const state = formData.get('state');
+
+  const delay = PREP_TIME[drink];
+  const shouldResolve = state === 'fulfilled';
+});
