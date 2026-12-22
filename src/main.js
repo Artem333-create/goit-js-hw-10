@@ -1,5 +1,8 @@
 import { PREP_TIME } from './js/menu.js';
 
+const form = document.querySelector('.form');
+const orderLog = document.querySelector('.order-log');
+
 function makeOrder(delay, shouldResolve) {
   return new Promise((resolve, reject) => {
     setTimeout(() => {
@@ -10,6 +13,15 @@ function makeOrder(delay, shouldResolve) {
       }
     }, delay);
   });
+}
+
+function addOrderRow(drink) {
+  const row = document.createElement('li');
+  row.classList.add('row-pending');
+  row.textContent = `⏳ ${drink} · у роботі…`;
+  orderLog.append(row);
+
+  return row;
 }
 
 form.addEventListener('submit', event => {
