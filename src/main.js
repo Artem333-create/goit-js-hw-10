@@ -33,4 +33,19 @@ form.addEventListener('submit', event => {
 
   const delay = PREP_TIME[drink];
   const shouldResolve = state === 'fulfilled';
+
+  const row = addOrderRow(drink);
+
+  makeOrder(delay, shouldResolve)
+    .then(time => {
+      row.className = 'row-ok';
+      row.textContent = `✅ ${drink} · готове · ${time} ms`;
+    })
+    .catch(time => {
+      row.className = 'row-err';
+      row.textContent = `❌ ${drink} · скасовано · ${time} ms`;
+    })
+    .finally(() => {
+      row.textContent += ` · ${new Date().toLocaleTimeString('uk-UA')}`;
+    });
 });
